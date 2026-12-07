@@ -13,6 +13,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Normalize project root
+        shell: bash
+        run: |
+          if [ ! -f "package.json" ]; then
+            SUBDIR=$(find . -maxdepth 2 -name "package.json" -exec dirname {} \; | head -n 1)
+            if [ -n "$SUBDIR" ] && [ "$SUBDIR" != "." ]; then
+              cp -rn "$SUBDIR"/. .
+              rm -rf "$SUBDIR"
+            fi
+          fi
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
