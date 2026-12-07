@@ -1,12 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  addCalendarDays,
   addCalendarMonths,
   buildTimestampsFromRange,
   calculateHoursSummary,
   formatHoursCompact,
   formatMinutesHebrew,
   formatStopwatch,
+  getEffectiveMelaveStartDate,
+  getMelaveDatePreview,
   getMelaveStatus,
   isNightTime,
   splitDayNightMinutes,
@@ -15,6 +18,7 @@ import type { DriveLog, UserSettings } from '../types/driving';
 
 const baseSettings: UserSettings = {
   testPassDate: '2026-01-15',
+  dateAnchorMode: 'license_issue',
   phase1EndOverride: null,
   phase2EndOverride: null,
   theme: 'dark',
@@ -22,10 +26,27 @@ const baseSettings: UserSettings = {
   onboardingDismissed: true,
 };
 
-test('addCalendarMonths clamps end-of-month dates cleanly', () => {
+test('addCalendarDays and addCalendarMonths handle month and year boundaries cleanly', () => {
+  assert.equal(addCalendarDays('2026-12-31', 1), '2027-01-01');
+  assert.equal(addCalendarDays('2026-02-28', 1), '2026-03-01');
   assert.equal(addCalendarMonths('2026-11-30', 3), '2027-02-28');
   assert.equal(addCalendarMonths('2026-01-31', 3), '2026-04-30');
   assert.equal(addCalendarMonths('2026-01-15', 6), '2026-07-15');
+});
+
+test('getEffectiveMelaveStartDate and getMelaveDatePreview apply +1 day for test_pass and +0 for license_issue', () => {
+  assert.equal(getEffectiveMelaveStartDate('2026-12-07', 'test_pass'), '2026-12-08');
+  assert.equal(getEffectiveMelaveStartDate('2026-12-07', 'license_issue'), '2026-12-07');
+
+  const testPreview = getMelaveDatePreview('2026-12-07', 'test_pass');
+  assert.equal(testPreview.effectiveStartDate, '2026-12-08');
+  assert.equal(testPreview.dayEndDate, '2027-03-08');
+  assert.equal(testPreview.nightEndDate, '2027-06-08');
+
+  const permitPreview = getMelaveDatePreview('2026-12-07', 'license_issue');
+  assert.equal(permitPreview.effectiveStartDate, '2026-12-07');
+  assert.equal(permitPreview.dayEndDate, '2027-03-07');
+  assert.equal(permitPreview.nightEndDate, '2027-06-07');
 });
 
 test('isNightTime enforces 21:00 to 06:00 boundary accurately', () => {
@@ -60,7 +81,17 @@ test('splitDayNightMinutes splits day-only, night-only, boundary crossing, and m
   assert.equal(midRes.classification, 'mixed');
 });
 
-test('getMelaveStatus tracks separate dayMelave and nightMelave rings accurately', () => {
+test('getMelaveStatus tracks separate dayMelave and nightMelave rings accurately and handles test_pass pre_start', () => {
+  // Same day as passing test -> starts tomorrow (pre_start)
+  const testToday = getMelaveStatus(
+    { ...baseSettings, testPassDate: '2026-12-07', dateAnchorMode: 'test_pass' },
+    new Date(2026, 11, 7, 14, 0)
+  );
+  assert.equal(testToday.phase, 'pre_start');
+  assert.equal(testToday.effectiveStartDate, '2026-12-08');
+  assert.equal(testToday.dayMelave.progressPercent, 0);
+  assert.equal(testToday.dayMelave.daysRemaining, testToday.dayMelave.totalDays);
+
   // Phase 1: both day & night active
   const p1 = getMelaveStatus(baseSettings, new Date(2026, 1, 10, 12, 0));
   assert.equal(p1.phase, 'full');

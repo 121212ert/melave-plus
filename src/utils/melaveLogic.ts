@@ -1,4 +1,5 @@
 import type {
+  DateAnchorMode,
   DriveClassification,
   DriveLog,
   HoursSummary,
@@ -29,6 +30,12 @@ export function parseLocalDate(dateStr: string): Date {
   return new Date(y, (m || 1) - 1, d || 1, 0, 0, 0, 0);
 }
 
+export function addCalendarDays(dateStr: string, daysToAdd: number): string {
+  const date = parseLocalDate(dateStr);
+  date.setDate(date.getDate() + daysToAdd);
+  return toLocalDateString(date);
+}
+
 export function addCalendarMonths(dateStr: string, monthsToAdd: number): string {
   const [y, m, d] = dateStr.split('-').map(Number);
   const targetMonthIndex = m - 1 + monthsToAdd;
@@ -37,6 +44,39 @@ export function addCalendarMonths(dateStr: string, monthsToAdd: number): string 
   const daysInTargetMonth = new Date(targetYear, normalizedMonth + 1, 0).getDate();
   const clampedDay = Math.min(d, daysInTargetMonth);
   return toLocalDateString(new Date(targetYear, normalizedMonth, clampedDay));
+}
+
+export function getEffectiveMelaveStartDate(
+  anchorDate: string | null,
+  mode: DateAnchorMode = 'license_issue'
+): string | null {
+  if (!anchorDate) return null;
+  return mode === 'test_pass' ? addCalendarDays(anchorDate, 1) : anchorDate;
+}
+
+export function getMelaveDatePreview(
+  anchorDate: string | null,
+  mode: DateAnchorMode = 'test_pass',
+  phase1Override?: string | null,
+  phase2Override?: string | null
+): {
+  effectiveStartDate: string | null;
+  dayEndDate: string | null;
+  nightEndDate: string | null;
+} {
+  const effectiveStartDate = getEffectiveMelaveStartDate(anchorDate, mode);
+  if (!effectiveStartDate) {
+    return {
+      effectiveStartDate: null,
+      dayEndDate: null,
+      nightEndDate: null,
+    };
+  }
+  return {
+    effectiveStartDate,
+    dayEndDate: phase1Override || addCalendarMonths(effectiveStartDate, 3),
+    nightEndDate: phase2Override || addCalendarMonths(effectiveStartDate, 6),
+  };
 }
 
 export function diffCalendarDays(fromDateStr: string, toDateStr: string): number {
@@ -137,7 +177,7 @@ function buildTrackProgress(
   const totalDays = Math.max(1, diffCalendarDays(startDateStr, endDateStr));
   const rawElapsed = diffCalendarDays(startDateStr, todayStr);
   const elapsedDays = Math.min(Math.max(0, rawElapsed), totalDays);
-  const daysRemaining = Math.max(0, diffCalendarDays(todayStr, endDateStr));
+  const daysRemaining = Math.min(totalDays, Math.max(0, diffCalendarDays(todayStr, endDateStr)));
   const progressPercent = Math.min(
     100,
     Math.max(0, Math.round((elapsedDays / totalDays) * 100))
@@ -169,8 +209,9 @@ export function getMelaveStatus(settings: UserSettings, now: Date = new Date()):
     return {
       hasTestDate: false,
       phase: 'full',
-      phaseLabel: 'הגדר תאריך מעבר טסט',
-      phaseDescription: 'הזן את תאריך קבלת הרישיון כדי לראות את התקדמות מלווה יום ומלווה לילה',
+      phaseLabel: 'הגדר תחילת תקופת מלווה',
+      phaseDescription: 'הזן את תאריך מעבר הטסט או תאריך קבלת האישור לנהיגה כדי לחשב מלווה יום ולילה',
+      effectiveStartDate: null,
       phase1EndDate: null,
       phase2EndDate: null,
       dayMelave: EMPTY_TRACK,
@@ -183,16 +224,26 @@ export function getMelaveStatus(settings: UserSettings, now: Date = new Date()):
       escortRequiredNow: true,
       isNightHoursNow: nightNow,
       escortNowLabel: 'ממתין להגדרה',
-      escortNowReason: 'יש להזין תאריך טסט',
+      escortNowReason: 'יש להזין תאריך התחלה',
     };
   }
 
   const todayStr = toLocalDateString(now);
-  const phase1End = settings.phase1EndOverride || addCalendarMonths(settings.testPassDate, 3);
-  const phase2End = settings.phase2EndOverride || addCalendarMonths(settings.testPassDate, 6);
+  const mode: DateAnchorMode = settings.dateAnchorMode ?? 'license_issue';
+  const preview = getMelaveDatePreview(
+    settings.testPassDate,
+    mode,
+    settings.phase1EndOverride,
+    settings.phase2EndOverride
+  );
+  const effectiveStartDate = preview.effectiveStartDate!;
+  const phase1End = preview.dayEndDate!;
+  const phase2End = preview.nightEndDate!;
 
-  const dayMelave = buildTrackProgress(settings.testPassDate, phase1End, todayStr);
-  const nightMelave = buildTrackProgress(settings.testPassDate, phase2End, todayStr);
+  const dayMelave = buildTrackProgress(effectiveStartDate, phase1End, todayStr);
+  const nightMelave = buildTrackProgress(effectiveStartDate, phase2End, todayStr);
+
+  const daysUntilStart = diffCalendarDays(todayStr, effectiveStartDate);
 
   let phase: MelavePhase;
   let phaseLabel: string;
@@ -202,7 +253,18 @@ export function getMelaveStatus(settings: UserSettings, now: Date = new Date()):
   let escortNowLabel: string;
   let escortNowReason: string;
 
-  if (nightMelave.completed) {
+  if (daysUntilStart > 0) {
+    phase = 'pre_start';
+    phaseLabel =
+      daysUntilStart === 1
+        ? 'תקופת המלווה מתחילה מחר'
+        : `תקופת המלווה מתחילה בעוד ${daysUntilStart} ימים`;
+    phaseDescription = `לפי תאריך הטסט, המלווה מתחיל ב-${formatHebrewDate(effectiveStartDate)} (יום אחד אחרי הטסט).`;
+    daysRemainingInPhase = dayMelave.daysRemaining;
+    escortRequiredNow = true;
+    escortNowLabel = 'ממתין לתחילת היתר';
+    escortNowReason = `תחילת מלווה: ${formatHebrewDate(effectiveStartDate)}`;
+  } else if (nightMelave.completed) {
     phase = 'completed';
     phaseLabel = 'המלווה הסתיים בהצלחה';
     phaseDescription = 'פטור ממלווה בכל שעות היממה.';
@@ -240,6 +302,7 @@ export function getMelaveStatus(settings: UserSettings, now: Date = new Date()):
     phase,
     phaseLabel,
     phaseDescription,
+    effectiveStartDate,
     phase1EndDate: phase1End,
     phase2EndDate: phase2End,
     dayMelave,

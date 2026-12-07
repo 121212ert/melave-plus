@@ -133,9 +133,13 @@ export const TopActiveDriveBar: React.FC<TopActiveDriveBarProps> = ({
     <>
       <header className="sticky top-0 z-30 safe-top-inset border-b border-slate-200/80 bg-slate-50/90 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#0B1120]/90">
         <div className="mx-auto flex h-12 max-w-3xl items-center justify-between gap-3 px-3 sm:h-13 sm:px-4">
-          <span className="text-base font-extrabold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 sm:text-lg">
-            מלווה פלוס
-          </span>
+          <div className="brand-logo-crop h-7.5 shrink-0 sm:h-8">
+            <img
+              src="/assets/aistudio/56_d6672def.png"
+              alt="עברתי!"
+              className="pointer-events-none select-none"
+            />
+          </div>
 
           <div className="flex items-center gap-1 shrink-0">
             <button

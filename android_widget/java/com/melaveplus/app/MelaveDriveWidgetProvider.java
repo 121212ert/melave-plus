@@ -109,7 +109,7 @@ public class MelaveDriveWidgetProvider extends AppWidgetProvider {
 
             builder
                 .setSmallIcon(R.drawable.ic_stat_drive)
-                .setContentTitle("מלווה פלוס · נסיעה פעילה")
+                .setContentTitle("עברתי! · נסיעה פעילה")
                 .setContentText("מתעד זמן נהיגה · לחץ לפתיחה או סיום")
                 .setOngoing(true)
                 .setAutoCancel(false)

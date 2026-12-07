@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertCircle, CheckCircle2, Moon, ShieldCheck, Sun } from 'lucide-react';
+import { AlertCircle, CalendarClock, CheckCircle2, Moon, ShieldCheck, Sun } from 'lucide-react';
 import type { MelaveStatusInfo } from '../types/driving';
 import { formatHebrewDate } from '../utils/melaveLogic';
 import { CircularProgressRing } from './CircularProgressRing';
@@ -33,7 +33,7 @@ export const MelaveStatusCard: React.FC<MelaveStatusCardProps> = ({
             onClick={onOpenSettings}
             className="min-h-[44px] rounded-xl bg-sky-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-sky-500 whitespace-nowrap shrink-0 sm:text-sm dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
           >
-            הגדר תאריך טסט
+            הגדר תאריך התחלה
           </button>
         </div>
       </section>
@@ -62,11 +62,15 @@ export const MelaveStatusCard: React.FC<MelaveStatusCardProps> = ({
           className={`flex items-center gap-1.5 text-[11px] font-bold sm:text-xs ${
             status.phase === 'completed' || !status.escortRequiredNow
               ? 'text-emerald-600 dark:text-emerald-400'
-              : 'text-amber-600 dark:text-amber-400'
+              : status.phase === 'pre_start'
+                ? 'text-sky-600 dark:text-sky-400'
+                : 'text-amber-600 dark:text-amber-400'
           }`}
         >
           {status.phase === 'completed' ? (
             <ShieldCheck className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
+          ) : status.phase === 'pre_start' ? (
+            <CalendarClock className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
           ) : status.escortRequiredNow ? (
             <AlertCircle className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
           ) : (

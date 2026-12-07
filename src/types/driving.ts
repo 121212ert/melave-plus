@@ -1,13 +1,16 @@
 export type ThemeMode = 'dark' | 'light';
 
-export type MelavePhase = 'full' | 'night_only' | 'completed';
+export type MelavePhase = 'pre_start' | 'full' | 'night_only' | 'completed';
+
+export type DateAnchorMode = 'test_pass' | 'license_issue';
 
 export type DriveEntryMode = 'live' | 'manual_range' | 'manual_duration';
 
 export type DriveClassification = 'day' | 'night' | 'mixed';
 
 export interface UserSettings {
-  testPassDate: string | null; // YYYY-MM-DD
+  testPassDate: string | null; // YYYY-MM-DD (test pass date or license issue date depending on dateAnchorMode)
+  dateAnchorMode?: DateAnchorMode;
   phase1EndOverride: string | null; // YYYY-MM-DD
   phase2EndOverride: string | null; // YYYY-MM-DD
   theme: ThemeMode;
@@ -51,6 +54,7 @@ export interface MelaveStatusInfo {
   phase: MelavePhase;
   phaseLabel: string;
   phaseDescription: string;
+  effectiveStartDate: string | null;
   phase1EndDate: string | null;
   phase2EndDate: string | null;
   dayMelave: MelaveTrackProgress;

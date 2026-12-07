@@ -1,7 +1,11 @@
-import React, { useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Download, Moon, Plus, RotateCcw, Sun, Upload, X } from 'lucide-react';
-import type { ThemeMode, UserSettings } from '../types/driving';
-import { toLocalDateString } from '../utils/melaveLogic';
+import type { DateAnchorMode, ThemeMode, UserSettings } from '../types/driving';
+import {
+  formatHebrewDate,
+  getMelaveDatePreview,
+  toLocalDateString,
+} from '../utils/melaveLogic';
 
 interface SettingsModalProps {
   settings: UserSettings;
@@ -22,6 +26,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   onImportJson,
   onClose,
 }) => {
+  const [dateAnchorMode, setDateAnchorMode] = useState<DateAnchorMode>(
+    settings.dateAnchorMode ?? 'license_issue'
+  );
   const [testPassDate, setTestPassDate] = useState(settings.testPassDate || '');
   const [phase1Override, setPhase1Override] = useState(settings.phase1EndOverride || '');
   const [phase2Override, setPhase2Override] = useState(settings.phase2EndOverride || '');
@@ -31,9 +38,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   );
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
+  const datePreview = useMemo(
+    () =>
+      getMelaveDatePreview(
+        testPassDate || null,
+        dateAnchorMode,
+        phase1Override || null,
+        phase2Override || null
+      ),
+    [dateAnchorMode, phase1Override, phase2Override, testPassDate]
+  );
+
   const handleSaveDates = (e: React.FormEvent) => {
     e.preventDefault();
     onUpdateSettings({
+      dateAnchorMode,
       testPassDate: testPassDate || null,
       phase1EndOverride: phase1Override || null,
       phase2EndOverride: phase2Override || null,
@@ -69,7 +88,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `melave-plus-backup-${toLocalDateString(new Date())}.json`;
+    a.download = `avarti-backup-${toLocalDateString(new Date())}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -167,12 +186,56 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">
               תאריכי תקופת המלווה
             </h3>
+
+            <div>
+              <span className="mb-1.5 block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                אופן חישוב התחלת מלווה
+              </span>
+              <div
+                role="group"
+                aria-label="אופן חישוב תאריך המלווה"
+                className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800"
+              >
+                <button
+                  type="button"
+                  aria-pressed={dateAnchorMode === 'test_pass'}
+                  onClick={() => setDateAnchorMode('test_pass')}
+                  className={`min-h-[44px] rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors whitespace-nowrap ${
+                    dateAnchorMode === 'test_pass'
+                      ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-900 dark:text-white'
+                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                  }`}
+                >
+                  תאריך מעבר טסט
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={dateAnchorMode === 'license_issue'}
+                  onClick={() => setDateAnchorMode('license_issue')}
+                  className={`min-h-[44px] rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors whitespace-nowrap ${
+                    dateAnchorMode === 'license_issue'
+                      ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-900 dark:text-white'
+                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                  }`}
+                >
+                  קבלת אישור לנהוג
+                </button>
+              </div>
+              <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                {dateAnchorMode === 'test_pass'
+                  ? 'תחילת המלווה מחושבת אוטומטית יום אחד אחרי הטסט.'
+                  : 'תחילת המלווה נספרת ישירות מתאריך קבלת האישור.'}
+              </p>
+            </div>
+
             <div>
               <label
                 htmlFor="settings-test-date"
                 className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300"
               >
-                תאריך מעבר טסט
+                {dateAnchorMode === 'test_pass'
+                  ? 'תאריך מעבר טסט'
+                  : 'תאריך קבלת האישור / התחלת נהיגה בפועל'}
               </label>
               <input
                 id="settings-test-date"
@@ -182,6 +245,35 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-900 focus:border-sky-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
+
+            {datePreview.effectiveStartDate && datePreview.dayEndDate && datePreview.nightEndDate && (
+              <div
+                data-testid="settings-date-preview"
+                className="rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2 text-[11px] dark:border-slate-800 dark:bg-slate-800/50"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-slate-500 dark:text-slate-400">תחילת מלווה בפועל</span>
+                  <span className="tabular-nums font-bold text-slate-900 dark:text-white">
+                    {formatHebrewDate(datePreview.effectiveStartDate)}
+                  </span>
+                </div>
+                <div className="mt-1 flex items-center justify-between gap-2 border-t border-slate-200/70 pt-1 text-slate-600 dark:border-slate-700/70 dark:text-slate-300">
+                  <span>
+                    יום עד:{' '}
+                    <strong className="tabular-nums text-slate-900 dark:text-white">
+                      {formatHebrewDate(datePreview.dayEndDate)}
+                    </strong>
+                  </span>
+                  <span aria-hidden="true" className="text-slate-400">·</span>
+                  <span>
+                    לילה עד:{' '}
+                    <strong className="tabular-nums text-slate-900 dark:text-white">
+                      {formatHebrewDate(datePreview.nightEndDate)}
+                    </strong>
+                  </span>
+                </div>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>

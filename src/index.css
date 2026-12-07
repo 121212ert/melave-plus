@@ -35,6 +35,25 @@
   font-variant-numeric: tabular-nums;
 }
 
+.brand-logo-crop {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 856 / 353;
+}
+
+.brand-logo-crop > img {
+  position: absolute;
+  max-width: none;
+  width: 224.299%;
+  height: 271.955%;
+  left: -69.509%;
+  top: -88.102%;
+}
+
+.dark .brand-logo-crop > img {
+  filter: invert(1) hue-rotate(180deg) brightness(1.08);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

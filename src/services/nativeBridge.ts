@@ -136,7 +136,7 @@ export async function showOngoingDriveNotification(startTimeLabel: string): Prom
       notifications: [
         {
           id: ONGOING_DRIVE_NOTIFICATION_ID,
-          title: 'מלווה פלוס · נסיעה פעילה',
+          title: 'עברתי! · נסיעה פעילה',
           body: `התחילה בשעה ${startTimeLabel}. לחץ לחזרה ועצירה בסיום הנסיעה.`,
           channelId: DRIVE_CHANNEL_ID,
           ongoing: true,

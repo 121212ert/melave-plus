@@ -33,6 +33,7 @@ const ACTIVE_DRIVE_KEY = 'melave_plus_active_drive_v1';
 
 const DEFAULT_SETTINGS: UserSettings = {
   testPassDate: null,
+  dateAnchorMode: 'test_pass',
   phase1EndOverride: null,
   phase2EndOverride: null,
   theme: 'dark',
@@ -99,9 +100,13 @@ export function useDrivingTracker() {
       if (rawSettings) {
         try {
           const parsed = JSON.parse(rawSettings) as Partial<UserSettings>;
+          const hasLegacyDateWithoutMode = Boolean(parsed.testPassDate) && !parsed.dateAnchorMode;
           loadedSettings = {
             ...DEFAULT_SETTINGS,
             ...parsed,
+            dateAnchorMode: hasLegacyDateWithoutMode
+              ? 'license_issue'
+              : (parsed.dateAnchorMode ?? DEFAULT_SETTINGS.dateAnchorMode),
             savedEscorts: Array.isArray(parsed.savedEscorts)
               ? parsed.savedEscorts.filter((s) => typeof s === 'string' && s.trim().length > 0)
               : DEFAULT_SETTINGS.savedEscorts,
@@ -508,7 +513,7 @@ export function useDrivingTracker() {
         await persistDrives(validDrives);
         return { ok: true, importedCount: validDrives.length };
       } catch {
-        return { ok: false, error: 'לא ניתן לפענח את קובץ ה-JSON. ודא שזהו גיבוי תקין של מלווה פלוס.' };
+        return { ok: false, error: 'לא ניתן לפענח את קובץ ה-JSON. ודא שזהו גיבוי תקין של עברתי!.' };
       }
     },
     [persistDrives, persistSettings, settings]

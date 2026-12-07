@@ -150,8 +150,12 @@ export default function App() {
 
       {showOnboarding && (
         <OnboardingPrompt
-          onSaveTestDate={(dateStr) =>
-            void updateSettings({ testPassDate: dateStr, onboardingDismissed: true })
+          onSaveTestDate={(dateStr, dateAnchorMode) =>
+            void updateSettings({
+              testPassDate: dateStr,
+              dateAnchorMode,
+              onboardingDismissed: true,
+            })
           }
           onSkip={() => void updateSettings({ onboardingDismissed: true })}
         />
