@@ -1,5 +1,9 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { Download, Moon, Plus, RotateCcw, Sun, Upload, X } from 'lucide-react';
+import { Copy, Download, Moon, Plus, RotateCcw, Share2, Sun, Upload, X } from 'lucide-react';
+import {
+  exportNativeBackupFile,
+  shareNativeBackupFile,
+} from '../services/nativeBridge';
 import type { DateAnchorMode, ThemeMode, UserSettings } from '../types/driving';
 import {
   formatHebrewDate,
@@ -82,18 +86,83 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     setNewEscort('');
   };
 
-  const handleExportClick = () => {
+  const handleExportClick = async () => {
     const json = onExportJson();
+    const filename = `avarti-backup-${toLocalDateString(new Date())}.json`;
+
+    const nativeResult = await exportNativeBackupFile(filename, json);
+    if (nativeResult.handled) {
+      if (nativeResult.error) {
+        setBackupMessage({ type: 'err', text: nativeResult.error });
+      } else if (nativeResult.method === 'downloads') {
+        setBackupMessage({
+          type: 'ok',
+          text: `הגיבוי נשמר בתיקיית ההורדות בטלפון (${filename}).`,
+        });
+      } else {
+        setBackupMessage({
+          type: 'ok',
+          text: `בחר היכן לשמור או לשתף את קובץ הגיבוי (${filename}).`,
+        });
+      }
+      return;
+    }
+
     const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `avarti-backup-${toLocalDateString(new Date())}.json`;
+    a.download = filename;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    setBackupMessage({ type: 'ok', text: 'קובץ הגיבוי (JSON) יוצא בהצלחה.' });
+    setBackupMessage({ type: 'ok', text: `קובץ הגיבוי (${filename}) הורד בהצלחה.` });
+  };
+
+  const handleShareClick = async () => {
+    const json = onExportJson();
+    const filename = `avarti-backup-${toLocalDateString(new Date())}.json`;
+
+    const nativeResult = await shareNativeBackupFile(filename, json);
+    if (nativeResult.handled) {
+      if (nativeResult.error) {
+        setBackupMessage({ type: 'err', text: nativeResult.error });
+      } else {
+        setBackupMessage({ type: 'ok', text: 'נפתח חלון השיתוף עם קובץ הגיבוי.' });
+      }
+      return;
+    }
+
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        const file = new File([json], filename, { type: 'application/json' });
+        if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
+          await navigator.share({ title: 'גיבוי עברתי!', files: [file] });
+        } else {
+          await navigator.share({ title: 'גיבוי עברתי!', text: json });
+        }
+        setBackupMessage({ type: 'ok', text: 'הגיבוי שותף בהצלחה.' });
+        return;
+      } catch (err) {
+        if (err instanceof Error && err.name === 'AbortError') return;
+      }
+    }
+
+    await handleCopyClick();
+  };
+
+  const handleCopyClick = async () => {
+    const json = onExportJson();
+    try {
+      await navigator.clipboard.writeText(json);
+      setBackupMessage({ type: 'ok', text: 'נתוני הגיבוי הועתקו ללוח.' });
+    } catch {
+      setBackupMessage({
+        type: 'err',
+        text: 'לא ניתן להעתיק ללוח במכשיר זה. נסה לייצא או לשתף את הקובץ.',
+      });
+    }
   };
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -384,7 +453,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
-                onClick={handleExportClick}
+                onClick={() => void handleExportClick()}
                 className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
               >
                 <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -402,10 +471,30 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <input
                 ref={fileInputRef}
                 type="file"
-                accept=".json,application/json"
+                accept=".json,application/json,text/plain,*/*"
                 onChange={handleFileChange}
                 className="hidden"
               />
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => void handleShareClick()}
+                className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
+              >
+                <Share2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>שתף קובץ גיבוי</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => void handleCopyClick()}
+                className="flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-800"
+              >
+                <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>העתק טקסט גיבוי</span>
+              </button>
             </div>
 
             {backupMessage && (

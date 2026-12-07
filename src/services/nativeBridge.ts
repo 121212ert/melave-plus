@@ -10,6 +10,14 @@ const DRIVE_CHANNEL_ID = 'melave_active_drive';
 
 interface WidgetBridgePlugin {
   syncWidgetState(options: { isActive: boolean; startTimestamp: number }): Promise<void>;
+  exportBackupFile(options: {
+    filename: string;
+    content: string;
+  }): Promise<{ method: 'downloads' | 'share'; filename: string }>;
+  shareBackupFile(options: {
+    filename: string;
+    content: string;
+  }): Promise<{ method: 'share'; filename: string }>;
 }
 
 const WidgetBridge = registerPlugin<WidgetBridgePlugin>('WidgetBridge');
@@ -78,6 +86,44 @@ export async function syncNativeWidget(activeDrive: ActiveDriveSession | null): 
     });
   } catch {
     // Safe no-op if native WidgetBridge plugin isn't present in current build
+  }
+}
+
+export async function exportNativeBackupFile(
+  filename: string,
+  content: string
+): Promise<{ handled: boolean; method?: 'downloads' | 'share'; error?: string }> {
+  if (!isNative()) {
+    return { handled: false };
+  }
+
+  try {
+    const res = await WidgetBridge.exportBackupFile({ filename, content });
+    return { handled: true, method: res?.method ?? 'downloads' };
+  } catch {
+    return {
+      handled: true,
+      error: 'לא הצלחנו לשמור את קובץ הגיבוי בטלפון. ניתן להעתיק את הגיבוי בלחיצה למטה.',
+    };
+  }
+}
+
+export async function shareNativeBackupFile(
+  filename: string,
+  content: string
+): Promise<{ handled: boolean; error?: string }> {
+  if (!isNative()) {
+    return { handled: false };
+  }
+
+  try {
+    await WidgetBridge.shareBackupFile({ filename, content });
+    return { handled: true };
+  } catch {
+    return {
+      handled: true,
+      error: 'לא ניתן לפתוח את חלון השיתוף במכשיר כרגע.',
+    };
   }
 }
 
