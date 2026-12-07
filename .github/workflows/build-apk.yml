@@ -28,7 +28,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
 
       - name: Setup Java 21
         uses: actions/setup-java@v4
@@ -46,6 +45,9 @@ jobs:
 
       - name: Add and sync Capacitor Android project
         run: |
+          if [ ! -d "node_modules/@capacitor/android" ]; then
+            npm install @capacitor/android
+          fi
           if [ ! -d "android" ]; then
             npx cap add android
           fi
@@ -53,8 +55,12 @@ jobs:
 
       - name: Install Android Home Screen Widget & WidgetBridge
         run: |
-          cp -r android_widget/java/* android/app/src/main/java/
-          cp -r android_widget/res/* android/app/src/main/res/
+          if [ -d "android_widget/java" ]; then
+            cp -r android_widget/java/* android/app/src/main/java/
+          fi
+          if [ -d "android_widget/res" ]; then
+            cp -r android_widget/res/* android/app/src/main/res/
+          fi
 
           STRINGS_XML="android/app/src/main/res/values/strings.xml"
           if ! grep -q "widget_description" "$STRINGS_XML"; then
