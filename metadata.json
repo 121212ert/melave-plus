@@ -1,0 +1,6 @@
+{
+  "name": "מלווה פלוס (Melave Plus)",
+  "description": "מעקב חוקי המלווה בישראל ושעות נהיגה יום ולילה לנהגים חדשים",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
