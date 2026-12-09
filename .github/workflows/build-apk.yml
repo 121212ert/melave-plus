@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-android-apk:
     runs-on: ubuntu-latest
@@ -22,6 +25,21 @@ jobs:
               cp -rn "$SUBDIR"/. .
               rm -rf "$SUBDIR"
             fi
+          fi
+
+      - name: Save & reuse persistent debug keystore
+        run: |
+          mkdir -p ~/.android
+          if [ -f .github/debug.keystore ]; then
+            cp .github/debug.keystore ~/.android/debug.keystore
+          else
+            keytool -genkey -v -keystore .github/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+            cp .github/debug.keystore ~/.android/debug.keystore
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add .github/debug.keystore
+            git commit -m "chore: save persistent debug keystore"
+            git push
           fi
 
       - name: Setup Node.js
@@ -131,6 +149,11 @@ jobs:
             sed -i 's/<\/application>/        <receiver android:name=".MelaveDriveWidgetProvider" android:exported="true">\n            <intent-filter>\n                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" \/>\n                <action android:name="com.melaveplus.app.ACTION_START_DRIVE" \/>\n            <\/intent-filter>\n            <meta-data android:name="android.appwidget.provider" android:resource="@xml\/melave_drive_widget_info" \/>\n        <\/receiver>\n    <\/application>/' "$MANIFEST"
           fi
 
+      - name: Auto-increment Android versionCode
+        run: |
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/g" android/app/build.gradle
+          sed -i -E 's/versionName "[^"]+"/versionName "1.0.${{ github.run_number }}"/g' android/app/build.gradle
+
       - name: Build Debug APK
         working-directory: android
         run: |
@@ -142,3 +165,4 @@ jobs:
         with:
           name: melave-plus-android-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          
