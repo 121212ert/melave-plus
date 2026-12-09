@@ -67,11 +67,11 @@ export const DriveCompletionSheet: React.FC<DriveCompletionSheetProps> = ({
           </div>
           <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-slate-600 dark:text-slate-300">
             <span className="flex items-center gap-1 tabular-nums">
-              <Sun className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
+              <Sun className="h-3.5 w-3.5 text-[#F97316]" aria-hidden="true" />
               <span>יום: {formatMinutesHebrew(drive.dayMinutes)}</span>
             </span>
             <span className="flex items-center gap-1 tabular-nums">
-              <Moon className="h-3.5 w-3.5 text-indigo-400" aria-hidden="true" />
+              <Moon className="h-3.5 w-3.5 text-[#0369A1] dark:text-[#38BDF8]" aria-hidden="true" />
               <span>לילה: {formatMinutesHebrew(drive.nightMinutes)}</span>
             </span>
           </div>
@@ -136,7 +136,7 @@ export const DriveCompletionSheet: React.FC<DriveCompletionSheetProps> = ({
           <div className="flex items-center gap-2.5 pt-1">
             <button
               type="submit"
-              className="min-h-[48px] flex-1 rounded-xl bg-sky-600 px-4 py-3 text-sm font-bold text-white hover:bg-sky-500 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+              className="min-h-[48px] flex-1 rounded-xl bg-[#0369A1] px-4 py-3 text-sm font-bold text-white hover:bg-[#0284C7] dark:bg-[#38BDF8] dark:text-[#0B1120] dark:hover:bg-sky-300"
             >
               שמור פרטים
             </button>

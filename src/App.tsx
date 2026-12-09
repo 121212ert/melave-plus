@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
 import { DriveCompletionSheet } from './components/DriveCompletionSheet';
 import { DriveHistoryList } from './components/DriveHistoryList';
+import { HeroMelaveSection } from './components/HeroMelaveSection';
 import { HoursSummaryCards } from './components/HoursSummaryCards';
 import { ManualDriveModal } from './components/ManualDriveModal';
-import { MelaveStatusCard } from './components/MelaveStatusCard';
 import { OnboardingPrompt } from './components/OnboardingPrompt';
 import { SettingsModal } from './components/SettingsModal';
-import { TopActiveDriveBar } from './components/TopActiveDriveBar';
 import { useDrivingTracker, type ManualDriveInput } from './hooks/useDrivingTracker';
 import {
   registerHardwareBackHandler,
@@ -112,41 +111,43 @@ export default function App() {
   return (
     <div
       dir="rtl"
-      className="min-h-dvh bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100"
+      className="min-h-dvh bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0B1120] dark:text-[#F8FAFC]"
     >
-      <TopActiveDriveBar
-        activeDrive={activeDrive}
-        elapsedMs={activeElapsedMs}
-        isNightNow={isNightNow}
-        theme={settings.theme}
-        onStartDrive={() => void startDrive()}
-        onStopDrive={() => void handleStopDrive()}
-        onCancelDrive={() => void cancelActiveDrive()}
-        onToggleTheme={() => void toggleTheme()}
-        onOpenSettings={() => setShowSettings(true)}
-      />
-
-      <main className="mx-auto max-w-3xl space-y-3 px-3 py-3 pb-8 sm:space-y-4 sm:px-4 sm:py-4 sm:pb-10">
-        <MelaveStatusCard
+      <div className="mx-auto flex w-full max-w-md flex-col lg:max-w-5xl lg:grid lg:grid-cols-[400px_1fr] lg:items-start lg:gap-6 lg:px-6 lg:py-6">
+        <HeroMelaveSection
           status={melaveStatus}
-          onOpenSettings={() => setShowSettings(true)}
-        />
-
-        <HoursSummaryCards summary={hoursSummary} />
-
-        <DriveHistoryList
-          drives={drives}
+          activeDrive={activeDrive}
+          elapsedMs={activeElapsedMs}
+          isNightNow={isNightNow}
+          theme={settings.theme}
+          onStartDrive={() => void startDrive()}
+          onStopDrive={() => void handleStopDrive()}
+          onCancelDrive={() => void cancelActiveDrive()}
           onAddManual={() => {
             setEditingDrive(null);
             setManualModalOpen(true);
           }}
-          onEditDrive={(drive) => {
-            setEditingDrive(drive);
-            setManualModalOpen(true);
-          }}
-          onDeleteDrive={(id) => void deleteDrive(id)}
+          onToggleTheme={() => void toggleTheme()}
+          onOpenSettings={() => setShowSettings(true)}
         />
-      </main>
+
+        <main className="flex flex-1 flex-col gap-4 px-4 py-4 pb-8 lg:px-0 lg:py-0">
+          <HoursSummaryCards summary={hoursSummary} />
+
+          <DriveHistoryList
+            drives={drives}
+            onAddManual={() => {
+              setEditingDrive(null);
+              setManualModalOpen(true);
+            }}
+            onEditDrive={(drive) => {
+              setEditingDrive(drive);
+              setManualModalOpen(true);
+            }}
+            onDeleteDrive={(id) => void deleteDrive(id)}
+          />
+        </main>
+      </div>
 
       {showOnboarding && (
         <OnboardingPrompt

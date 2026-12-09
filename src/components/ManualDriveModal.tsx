@@ -263,7 +263,7 @@ export const ManualDriveModal: React.FC<ManualDriveModalProps> = ({
                       onClick={() => setClassification('day')}
                       className={`flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-3 py-2 text-sm font-bold transition-colors ${
                         classification === 'day'
-                          ? 'border-amber-500 bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                          ? 'border-[#F97316] bg-[#FFF7ED] text-[#C2410C] dark:bg-[#F97316]/20 dark:text-[#FB923C]'
                           : 'border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
                       }`}
                     >
@@ -275,7 +275,7 @@ export const ManualDriveModal: React.FC<ManualDriveModalProps> = ({
                       onClick={() => setClassification('night')}
                       className={`flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-3 py-2 text-sm font-bold transition-colors ${
                         classification === 'night'
-                          ? 'border-indigo-500 bg-indigo-500/15 text-indigo-700 dark:text-indigo-300'
+                          ? 'border-[#0369A1] bg-[#E0F2FE] text-[#0369A1] dark:border-[#38BDF8] dark:bg-[#38BDF8]/15 dark:text-[#38BDF8]'
                           : 'border-slate-200 bg-slate-50 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
                       }`}
                     >
@@ -390,7 +390,7 @@ export const ManualDriveModal: React.FC<ManualDriveModalProps> = ({
           <div className="flex items-center gap-2.5 border-t border-slate-100 px-5 py-3.5 safe-bottom-inset dark:border-slate-800">
             <button
               type="submit"
-              className="min-h-[48px] flex-1 rounded-xl bg-sky-600 px-4 py-3 text-sm font-bold text-white hover:bg-sky-500 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+              className="min-h-[48px] flex-1 rounded-xl bg-[#0369A1] px-4 py-3 text-sm font-bold text-white hover:bg-[#0284C7] dark:bg-[#38BDF8] dark:text-[#0B1120] dark:hover:bg-sky-300"
             >
               {isEditing ? 'שמור שינויים' : 'הוסף נסיעה ליומן'}
             </button>

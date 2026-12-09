@@ -397,3 +397,30 @@ export function formatTimeHHMM(date: Date): string {
   const mm = String(date.getMinutes()).padStart(2, '0');
   return `${hh}:${mm}`;
 }
+
+export function formatMinutesHHMM(totalMinutes: number): string {
+  const safeMinutes = Math.max(0, Math.round(totalMinutes));
+  const hours = Math.floor(safeMinutes / 60);
+  const mins = safeMinutes % 60;
+  return `${String(hours).padStart(2, '0')}:${String(mins).padStart(2, '0')}`;
+}
+
+export function formatCompactBadgeDuration(totalMinutes: number): string {
+  const hhmm = formatMinutesHHMM(totalMinutes);
+  return totalMinutes < 60 ? `${hhmm} דק׳` : `${hhmm} ש׳`;
+}
+
+export function formatShortDotDate(dateStr: string): string {
+  if (!dateStr) return '';
+  const [y, m, d] = dateStr.split('-');
+  if (!y || !m || !d) return dateStr;
+  return `${d.padStart(2, '0')}.${m.padStart(2, '0')}.${y.slice(-2)}`;
+}
+
+export function formatRelativeHebrewDate(dateStr: string, now: Date = new Date()): string {
+  if (!dateStr) return '';
+  const todayStr = toLocalDateString(now);
+  if (dateStr === todayStr) return 'היום';
+  if (dateStr === addCalendarDays(todayStr, -1)) return 'אתמול';
+  return formatHebrewDate(dateStr);
+}

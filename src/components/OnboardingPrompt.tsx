@@ -170,7 +170,7 @@ export const OnboardingPrompt: React.FC<OnboardingPromptProps> = ({
           <div className="flex flex-col gap-2 pt-1">
             <button
               type="submit"
-              className="min-h-[48px] w-full rounded-xl bg-sky-600 px-5 py-3 text-base font-bold text-white transition-colors hover:bg-sky-500 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+              className="min-h-[48px] w-full rounded-xl bg-[#0369A1] px-5 py-3 text-base font-bold text-white transition-colors hover:bg-[#0284C7] dark:bg-[#38BDF8] dark:text-[#0B1120] dark:hover:bg-sky-300"
             >
               שמור והתחל מעקב
             </button>

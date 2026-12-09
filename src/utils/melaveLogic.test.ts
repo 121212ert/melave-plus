@@ -5,8 +5,12 @@ import {
   addCalendarMonths,
   buildTimestampsFromRange,
   calculateHoursSummary,
+  formatCompactBadgeDuration,
   formatHoursCompact,
   formatMinutesHebrew,
+  formatMinutesHHMM,
+  formatRelativeHebrewDate,
+  formatShortDotDate,
   formatStopwatch,
   getEffectiveMelaveStartDate,
   getMelaveDatePreview,
@@ -175,4 +179,11 @@ test('formatters output clean Hebrew strings and HH:MM:SS', () => {
   assert.equal(formatMinutesHebrew(1), 'דקה אחת');
   assert.equal(formatHoursCompact(90), '1.5 ש׳');
   assert.equal(formatStopwatch(3661000), '01:01:01');
+  assert.equal(formatMinutesHHMM(1470), '24:30');
+  assert.equal(formatMinutesHHMM(45), '00:45');
+  assert.equal(formatCompactBadgeDuration(75), '01:15 ש׳');
+  assert.equal(formatCompactBadgeDuration(45), '00:45 דק׳');
+  assert.equal(formatShortDotDate('2027-03-14'), '14.03.27');
+  assert.equal(formatRelativeHebrewDate('2026-12-09', new Date(2026, 11, 9, 12, 0)), 'היום');
+  assert.equal(formatRelativeHebrewDate('2026-12-08', new Date(2026, 11, 9, 12, 0)), 'אתמול');
 });

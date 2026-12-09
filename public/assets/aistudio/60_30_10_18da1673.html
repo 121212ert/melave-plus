@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>עברתי! — כלל 60-30-10</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-brand': '#0284C7',
+        'sky-bright': '#38BDF8',
+        'day-amber': '#F59E0B',
+        'day-amber-text': '#92400E',
+        'day-amber-tint': '#FEF3C7',
+        'night-indigo': '#6366F1',
+        'night-indigo-text': '#4338CA',
+        'night-indigo-tint': '#E0E7FF',
+        'completed-emerald': '#10B981',
+        'completed-emerald-text': '#047857',
+        'completed-emerald-tint': '#D1FAE5',
+        'stop-rose': '#E11D48',
+        'on-stop-rose': '#FFFFFF',
+        'stop-rose-tint': '#FFE4E6',
+        'light-primary': '#0369A1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E0F2FE',
+        'light-on-primary-container': '#0C4A6E',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#38BDF8',
+        'dark-on-primary': '#0B1120',
+        'dark-primary-container': '#0C4A6E',
+        'dark-on-primary-container': '#E0F2FE',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0F172A',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container-low': '#0F172A',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#1E293B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Heebo"', 'sans-serif'],
+        'headline': ['"Heebo"', 'sans-serif'],
+        'title': ['"Heebo"', 'sans-serif'],
+        'body': ['"Heebo"', 'sans-serif'],
+        'label': ['"Heebo"', 'sans-serif'],
+        'mono': ['"Heebo"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-timer': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    .hero-blue-grad { background: linear-gradient(180deg, #0369A1 0%, #075985 100%); border-bottom-left-radius: 28px; border-bottom-right-radius: 28px; }
+    .hero-strip-dark { background-color: #0C4A6E; }
+    .hero-ring-card { background-color: rgba(12, 74, 110, 0.50); border: 1px solid rgba(255, 255, 255, 0.28); }
+    .hero-68 { font-size: 68px; line-height: 0.95; font-weight: 800; letter-spacing: -0.02em; }
+    .bg-orange-accent { background-color: #F97316; }
+    .bg-orange-pill { background-color: #FFF7ED; color: #C2410C; }
+    .bg-orange-badge { background-color: #FFEDD5; color: #C2410C; }
+    .bg-blue-pill { background-color: #F0F9FF; color: #0369A1; }
+    .bg-blue-badge { background-color: #E0F2FE; color: #0369A1; }
+    .fill-brand-blue { background-color: #0284C7; }
+    .btn-glass-blue { background-color: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.32); }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased overflow-x-hidden">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col bg-light-background overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Top Blue Hero Block (30% Blue, rounded bottom 28px) -->
+    <section class="hero-blue-grad relative text-light-on-primary overflow-hidden flex flex-col">
+      <!-- Subtle Road-Pattern Background Texture -->
+      <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-10" viewBox="0 0 390 420" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M135 0 L65 420" stroke="#FFFFFF" stroke-width="2"></path>
+        <path d="M255 0 L325 420" stroke="#FFFFFF" stroke-width="2"></path>
+        <path d="M195 16 V48 M195 76 V112 M195 144 V184 M195 220 V264 M195 304 V352 M195 390 V420" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path>
+      </svg>
+
+      <!-- Top Bar: Brand Logo on Right, ONLY 2 outline icon buttons on Left -->
+      <header class="relative z-10 px-lg pt-lg pb-sm flex items-center justify-between gap-md">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-xs">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+            <!-- Road-shaped exclamation mark -->
+            <path d="M12.5 3H19.5L18.2 18.5H13.8L12.5 3Z" fill="#FFFFFF"></path>
+            <path d="M16 6V9M16 11.5V14.5" stroke="#0277B5" stroke-width="1.5" stroke-linecap="round"></path>
+            <!-- Small orange dot (#F97316) -->
+            <circle cx="16" cy="24.5" r="2.8" fill="#F97316"></circle>
+            <!-- Minimal car silhouette -->
+            <path d="M22.5 22.5H28.5L27.4 20.2C27.1 19.7 26.6 19.4 26 19.4H23.4C22.8 19.4 22.3 19.7 22 20.2L20.9 22.5H22.5Z" fill="#FFFFFF"></path>
+            <rect x="20" y="22.2" width="9.5" height="3.2" rx="1" fill="#FFFFFF"></rect>
+            <circle cx="22.2" cy="25.8" r="1.1" fill="#0369A1"></circle>
+            <circle cx="27.3" cy="25.8" r="1.1" fill="#0369A1"></circle>
+          </svg>
+          <span class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">עברתי!</span>
+        </div>
+
+        <!-- Theme Toggle & Settings Gear -->
+        <div class="flex items-center gap-xs">
+          <button type="button" aria-label="החלף ערכת נושא" class="p-sm rounded btn-glass-blue text-light-on-primary hover:opacity-90">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+          <button type="button" aria-label="הגדרות" class="p-sm rounded btn-glass-blue text-light-on-primary hover:opacity-90">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Center Hero Counter -->
+      <div class="relative z-10 px-lg pt-sm pb-md flex flex-col items-center text-center gap-xs">
+        <span class="font-label text-label-sm text-light-on-primary" data-design-text-token="label-sm">שלב א׳ • מלווה יום ולילה</span>
+        <span class="hero-68 text-light-on-primary tabular-nums" data-design-text-token="display-lg">42</span>
+        <span class="font-body text-body-md text-light-on-primary" data-design-text-token="body-md">ימים לסיום מלווה יום</span>
+      </div>
+
+      <!-- Two Circular Melave Progress Rings (Day 42d, Night 132d) -->
+      <div class="relative z-10 px-lg pb-lg grid grid-cols-2 gap-sm">
+        <!-- Ring 1: Day Melave (42 days, Vibrant Orange) -->
+        <div class="btn-glass-blue rounded-lg p-md flex items-center gap-sm">
+          <div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="40" r="32" fill="none" stroke-width="6" stroke="rgba(255,255,255,0.22)"></circle>
+              <circle cx="40" cy="40" r="32" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="94" stroke="#F97316"></circle>
+            </svg>
+            <span class="absolute font-title text-label-sm font-bold text-light-on-primary tabular-nums" data-design-text-token="label-sm">42</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-sm text-light-on-primary" data-design-text-token="label-sm">מלווה יום</span>
+            <span class="font-body text-label-sm text-light-on-primary tabular-nums" data-design-text-token="label-sm">42 ימים</span>
+            <span class="font-body text-label-sm text-light-on-primary/90 tabular-nums" data-design-text-token="label-sm">עד 14.03.27</span>
+          </div>
+        </div>
+
+        <!-- Ring 2: Night Melave (132 days, Crisp White) -->
+        <div class="btn-glass-blue rounded-lg p-md flex items-center gap-sm">
+          <div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="40" r="32" fill="none" stroke-width="6" stroke="rgba(255,255,255,0.22)"></circle>
+              <circle cx="40" cy="40" r="32" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="147" stroke="#FFFFFF"></circle>
+            </svg>
+            <span class="absolute font-title text-label-sm font-bold text-light-on-primary tabular-nums" data-design-text-token="label-sm">132</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-sm text-light-on-primary" data-design-text-token="label-sm">מלווה לילה</span>
+            <span class="font-body text-label-sm text-light-on-primary tabular-nums" data-design-text-token="label-sm">132 ימים</span>
+            <span class="font-body text-label-sm text-light-on-primary/90 tabular-nums" data-design-text-token="label-sm">עד 14.06.27</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Circle Row (ONLY 2 circular buttons) -->
+      <div class="relative z-10 px-lg pb-lg flex items-start justify-center gap-2xl text-center">
+        <!-- Primary Circle (68px, Vibrant Orange #F97316) -->
+        <button type="button" class="flex flex-col items-center gap-xs group">
+          <span class="w-16 h-16 rounded-full bg-orange-accent text-light-on-primary flex items-center justify-center transition-transform duration-state-change ease-state-change group-active:scale-95">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <polygon points="6 3 20 12 6 21 6 3"></polygon>
+            </svg>
+          </span>
+          <span class="font-label text-label-sm text-light-on-primary" data-design-text-token="label-sm">התחל נסיעה</span>
+        </button>
+
+        <!-- Secondary Circle (56px, Translucent White/Glass) -->
+        <button type="button" class="flex flex-col items-center gap-xs pt-xs group">
+          <span class="w-14 h-14 rounded-full btn-glass-blue text-light-on-primary flex items-center justify-center transition-transform duration-state-change ease-state-change group-active:scale-95">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5v14"></path>
+            </svg>
+          </span>
+          <span class="font-label text-label-sm text-light-on-primary" data-design-text-token="label-sm">הוסף נסיעה מהעבר</span>
+        </button>
+      </div>
+
+      <!-- Bottom Status Strip (#0C4A6E) -->
+      <div class="hero-strip-dark px-lg py-sm flex items-center justify-center gap-xs">
+        <span class="w-2 h-2 rounded-full bg-orange-accent shrink-0"></span>
+        <span class="font-label text-label-sm text-light-on-primary" data-design-text-token="label-sm">נדרש מלווה כעת (מלווה יום ולילה)</span>
+      </div>
+    </section>
+
+    <!-- 60% White Canvas Area -->
+    <main class="flex-1 px-lg py-lg flex flex-col gap-lg pb-2xl">
+
+      <!-- 2. Featured Card — 50-Hour Goal Summary (3 Circular Progress Rings: White/Blue/Orange) -->
+      <section class="bg-light-surface border border-light-outline-variant rounded-lg p-xl flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">יעד הצהרת 50 שעות</span>
+          <div class="flex items-baseline justify-between gap-sm flex-wrap">
+            <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">סה״כ נצברו: 24:30 שעות</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">18 נסיעות • ממוצע 01:21</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-sm">
+          <!-- Ring 1: Total (50h, Brand Blue) -->
+          <div class="min-w-0 bg-light-surface-container-low border border-light-outline-variant rounded-lg p-md flex flex-col items-center gap-xs text-center">
+            <div class="relative w-14 h-14 flex items-center justify-center">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+                <circle cx="40" cy="40" r="32" fill="none" stroke-width="6" class="stroke-light-surface-container-high"></circle>
+                <circle cx="40" cy="40" r="32" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="102" class="stroke-sky-brand"></circle>
+              </svg>
+              <span class="absolute font-label text-label-sm text-light-on-surface tabular-nums" data-design-text-token="label-sm">49%</span>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">סה״כ (50 ש׳)</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">נותרו 25:30</span>
+          </div>
+
+          <!-- Ring 2: Day Driving (35h, Vibrant Orange) -->
+          <div class="min-w-0 bg-light-surface-container-low border border-light-outline-variant rounded-lg p-md flex flex-col items-center gap-xs text-center">
+            <div class="relative w-14 h-14 flex items-center justify-center">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+                <circle cx="40" cy="40" r="32" fill="none" stroke-width="6" class="stroke-light-surface-container-high"></circle>
+                <circle cx="40" cy="40" r="32" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="105" stroke="#F97316"></circle>
+              </svg>
+              <span class="absolute font-label text-label-sm text-light-on-surface tabular-nums" data-design-text-token="label-sm">48%</span>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">יום (35 ש׳)</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">נותרו 18:15</span>
+          </div>
+
+          <!-- Ring 3: Night Driving (15h, Deep Blue) -->
+          <div class="min-w-0 bg-light-surface-container-low border border-light-outline-variant rounded-lg p-md flex flex-col items-center gap-xs text-center">
+            <div class="relative w-14 h-14 flex items-center justify-center">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 80 80" aria-hidden="true">
+                <circle cx="40" cy="40" r="32" fill="none" stroke-width="6" class="stroke-light-surface-container-high"></circle>
+                <circle cx="40" cy="40" r="32" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="97" class="stroke-light-primary"></circle>
+              </svg>
+              <span class="absolute font-label text-label-sm text-light-on-surface tabular-nums" data-design-text-token="label-sm">52%</span>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">לילה (15 ש׳)</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">נותרו 07:15</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Drive History Section ("היסטוריית נסיעות") -->
+      <section class="flex flex-col gap-sm">
+        <h2 class="font-title text-title-md text-light-on-surface px-xs" data-design-text-token="title-md">היסטוריית נסיעות</h2>
+
+        <div class="flex flex-col gap-sm">
+          <!-- Row 1: Day Drive -->
+          <article class="bg-light-surface border border-light-outline-variant rounded-lg p-lg flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="w-10 h-10 rounded-full bg-orange-badge flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"></path>
+                </svg>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="font-title text-body-md text-light-on-surface" data-design-text-token="body-md">היום</span>
+                  <span class="text-light-outline">•</span>
+                  <span dir="ltr" class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">18:30–19:45</span>
+                </div>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">מלווה: אבא • כביש 4</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-sm shrink-0">
+              <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">01:15 ש׳</span>
+              <div class="flex items-center gap-xs">
+                <button type="button" aria-label="ערוך" class="p-xs rounded text-light-outline hover:text-light-on-surface hover:bg-light-surface-container">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+                  </svg>
+                </button>
+                <button type="button" aria-label="מחק" class="p-xs rounded text-light-outline hover:text-light-on-surface hover:bg-light-surface-container">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Row 2: Night Drive -->
+          <article class="bg-light-surface border border-light-outline-variant rounded-lg p-lg flex items-center justify-between gap-md">
+            <div class="flex items-center gap-md">
+              <span class="w-10 h-10 rounded-full bg-blue-badge flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                </svg>
+              </span>
+              <div class="flex flex-col gap-xs">
+                <div class="flex items-center gap-xs flex-wrap">
+                  <span class="font-title text-body-md text-light-on-surface" data-design-text-token="body-md">אתמול</span>
+                  <span class="text-light-outline">•</span>
+                  <span dir="ltr" class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">21:15–22:00</span>
+                </div>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">מלווה: אמא • נהיגה עירונית</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-sm shrink-0">
+              <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">00:45 דק׳</span>
+              <div class="flex items-center gap-xs">
+                <button type="button" aria-label="ערוך" class="p-xs rounded text-light-outline hover:text-light-on-surface hover:bg-light-surface-container">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path>
+                  </svg>
+                </button>
+                <button type="button" aria-label="מחק" class="p-xs rounded text-light-outline hover:text-light-on-surface hover:bg-light-surface-container">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+
+</body></html>

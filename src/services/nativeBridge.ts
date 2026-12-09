@@ -137,7 +137,7 @@ export async function syncNativeStatusBar(theme: ThemeMode): Promise<void> {
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#0B1120' : '#F8FAFC');
+      metaTheme.setAttribute('content', '#0369A1');
     }
     try {
       window.localStorage.setItem('melave_plus_theme', theme);
@@ -150,11 +150,11 @@ export async function syncNativeStatusBar(theme: ThemeMode): Promise<void> {
 
   try {
     await StatusBar.setStyle({
-      style: theme === 'dark' ? Style.Dark : Style.Light,
+      style: Style.Dark,
     });
     if (Capacitor.getPlatform() === 'android') {
       await StatusBar.setBackgroundColor({
-        color: theme === 'dark' ? '#0B1120' : '#F8FAFC',
+        color: '#0369A1',
       });
     }
   } catch {

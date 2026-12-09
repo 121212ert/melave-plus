@@ -50,8 +50,38 @@
   top: -88.102%;
 }
 
-.dark .brand-logo-crop > img {
+.dark .brand-logo-crop > img,
+.brand-logo-white > img {
   filter: invert(1) hue-rotate(180deg) brightness(1.08);
+}
+
+.hero-blue-grad {
+  background: linear-gradient(180deg, #0369a1 0%, #075985 100%);
+}
+
+.hero-strip-dark {
+  background-color: #0c4a6e;
+}
+
+.btn-glass-blue {
+  background-color: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+}
+
+.hero-counter-xl {
+  font-size: 68px;
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hero-traffic-car {
+  will-change: transform;
+  transform-origin: 36px 54px;
+}
+
+.hero-perspective-dash {
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
